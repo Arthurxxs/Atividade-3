@@ -1,0 +1,337 @@
+/* 
+   ==========================================================================
+   IMPROVED STYLESHEET
+   Theme: Modern Neo-Brutalism with Soft Accents
+   ========================================================================== */
+
+:root {
+    /* Color Palette - Refined for better contrast and harmony */
+    --primary: #7c3aed;
+    --primary-hover: #6d28d9;
+    --secondary: #c4b5fd;
+    --accent: #f472b6; /* Added a complementary accent color */
+    
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --text-on-primary: #ffffff;
+    
+    --border-main: #000000;
+    --border-soft: #e2e8f0;
+    
+    --success: #10b981;
+    --error: #ef4444;
+    
+    /* Spacing & Sizing */
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    
+    /* Shadows - Neo-brutalism style */
+    --shadow-neo: 8px 8px 0px var(--border-main);
+    --shadow-neo-hover: 4px 4px 0px var(--border-main);
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(244, 114, 182, 0.08) 0px, transparent 50%);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+/* Layout Components
+   ========================================================================== */
+.container {
+    background-color: var(--bg-card);
+    width: 100%;
+    max-width: 580px;
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    border: 3px solid var(--border-main);
+    box-shadow: var(--shadow-neo);
+    animation: slideUpFade 0.6s var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative element */
+.container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+}
+
+.form-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.form-header h2 {
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+    font-weight: 900;
+    color: var(--border-main);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+.form-header p {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Form Sections
+   ========================================================================== */
+.form-section-title {
+    font-size: 0.875rem;
+    font-weight: 900;
+    color: var(--border-main);
+    text-transform: uppercase;
+    margin: 2rem 0 1rem 0;
+    padding: 0.25rem 0.75rem;
+    background-color: var(--secondary);
+    display: inline-block;
+    border: 2px solid var(--border-main);
+    transform: rotate(-1deg);
+}
+
+.section-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    display: block;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs & Labels
+   ========================================================================== */
+label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: var(--border-main);
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--border-main);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-main);
+    background-color: #ffffff;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+input:hover, select:hover {
+    border-color: var(--primary);
+}
+
+input:focus, select:focus {
+    background-color: #fff;
+    box-shadow: 4px 4px 0px var(--primary);
+    transform: translate(-2px, -2px);
+}
+
+/* Buttons
+   ========================================================================== */
+.btn-submit {
+    width: 100%;
+    padding: 1.25rem;
+    background-color: var(--border-main);
+    color: var(--text-on-primary);
+    border: 2px solid var(--border-main);
+    border-radius: var(--radius-md);
+    font-size: 1.125rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    position: relative;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 0px var(--border-main);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.btn-reset {
+    margin-top: 1.5rem;
+    background: var(--border-main);
+    color: #fff;
+    border: 2px solid var(--border-main);
+    padding: 0.75rem 2rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: all var(--transition-fast);
+}
+
+.btn-reset:hover {
+    background: var(--primary);
+    transform: scale(1.05);
+}
+
+/* Feedback & Utilities
+   ========================================================================== */
+.footer-text {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.footer-text a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 800;
+    position: relative;
+}
+
+.footer-text a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary);
+    transform: scaleX(0);
+    transition: transform var(--transition-fast);
+}
+
+.footer-text a:hover::after {
+    transform: scaleX(1);
+}
+
+.loader {
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    display: none;
+    margin-left: 1rem;
+}
+
+.success-content {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--success);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    margin: 0 auto 1.5rem;
+    border: 3px solid var(--border-main);
+    box-shadow: 6px 6px 0 var(--border-main);
+}
+
+/* Animations
+   ========================================================================== */
+@keyframes slideUpFade {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+    .container {
+        padding: 2rem 1.5rem;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
